@@ -54,13 +54,13 @@ const floorShowcases = [
   {
     label: 'Warehouse',
     kicker: 'WAREHOUSE EPOXY',
-    headline: 'Warehouse Flake Floor',
+    headline: 'Warehouse Flake Finish',
     story: 'Bare warehouse concrete, ground and coated into a full flake system.',
     beforeImage: await optimizedImageUrl('/images/projects/warehouse-floor-before.jpeg'),
     beforeAlt: 'Before: bare warehouse concrete floor',
     afterImage: await optimizedImageUrl('/images/projects/warehouse-flake-epoxy-after.png'),
-    afterAlt: 'After: warehouse flake epoxy floor',
-    spec: 'Flake epoxy floor system',
+    afterAlt: 'After: finished warehouse flake epoxy coating',
+    spec: 'Flake epoxy system',
     video: undefined
   }
 ];
@@ -68,18 +68,17 @@ const floorShowcases = [
 // Photo cards in the services section. Each one preselects its project in the
 // hero estimate form (values must match quoteServices in quoteOptions.ts).
 const serviceCards = await Promise.all([
-  { name: 'Epoxy Floors', desc: 'Garages, auto shops and warehouses.', image: '/images/projects/warehouse-flake-epoxy-after.png', service: 'Epoxy' },
-  { name: 'Garage Floors', desc: 'Flake finishes for home garages.', image: '/images/projects/residential-garage-flake-epoxy-after.png', service: 'Epoxy' },
+  { name: 'Epoxy', desc: 'Garages, auto shops and warehouses.', image: '/images/projects/warehouse-flake-epoxy-after.png', service: 'Epoxy' },
   { name: 'Commercial', desc: 'Storefronts, franchises and facades.', image: '/images/projects/mcdonalds-696-awning-after.png', service: 'Commercial Painting & Stucco Restoration' },
   { name: 'Building Exteriors', desc: 'Stucco walls, trim and full repaints.', image: '/images/projects/mcauley-building-after.png', service: 'Interior & Exterior Residential Painting' }
 ].map(async (card) => ({ ...card, image: await optimizedImageUrl(card.image, 640) })));
 
-// Epoxy floor process, joined by arrows (no step numbers).
+// Epoxy process, joined by arrows (no step numbers).
 const processStages = await Promise.all([
   { tag: 'Assess', color: '#c42b17', title: 'Review the slab', body: 'We look at the bare concrete, wear and any damage before quoting a system.', image: '/images/projects/warehouse-floor-before.jpeg', alt: 'Bare warehouse concrete before coating' },
-  { tag: 'Grind', color: '#2f7d30', title: 'Open up the surface', body: 'Grinding removes the top layer so the coating can bond to the concrete.', image: '/images/projects/warehouse-floor-grinding-dust.png', alt: 'Floor grinding with dust on the slab' },
-  { tag: 'Repair', color: '#8a6a00', title: 'Patch cracks and holes', body: 'Damaged areas are filled and leveled so the finish lays flat.', image: '/images/projects/auto-shop-floor-patched.png', alt: 'Patched areas on an auto shop floor' },
-  { tag: 'Finish', color: '#0874a6', title: 'Coat and cure', body: 'The coating and flake go down, then the floor cures before you move back in.', image: '/images/projects/warehouse-flake-epoxy-after.png', alt: 'Finished warehouse flake epoxy floor' }
+  { tag: 'Grind', color: '#2f7d30', title: 'Open up the surface', body: 'Grinding removes the top layer so the coating can bond to the concrete.', image: '/images/projects/warehouse-floor-grinding-dust.png', alt: 'Concrete grinding with dust on the slab' },
+  { tag: 'Repair', color: '#8a6a00', title: 'Patch cracks and holes', body: 'Damaged areas are filled and leveled so the finish lays flat.', image: '/images/projects/auto-shop-floor-patched.png', alt: 'Patched concrete at an auto shop' },
+  { tag: 'Finish', color: '#0874a6', title: 'Coat and cure', body: 'The coating and flake go down, then the coating cures before you move back in.', image: '/images/projects/warehouse-flake-epoxy-after.png', alt: 'Finished warehouse flake epoxy coating' }
 ].map(async (stage) => ({ ...stage, image: await optimizedImageUrl(stage.image, 720) })));
 
 const exteriorShowcases = [
@@ -398,7 +397,7 @@ const faqSchema = {
                 </span>
               </div>
             </div>
-            <label for="slider-floors-main" class="sr-only">Compare before and after floor transformation</label>
+            <label for="slider-floors-main" class="sr-only">Compare before and after epoxy project</label>
             <input
               id="slider-floors-main"
               type="range"
@@ -406,11 +405,11 @@ const faqSchema = {
               max="100"
               value="50"
               class="ba-range-input"
-              aria-label="Before and after comparison slider for floor transformations"
+              aria-label="Before and after comparison slider for epoxy projects"
             />
           </div>
           <!-- Epoxy project switcher, under the slider -->
-          <div class="ba-inline-switcher" role="group" aria-label="Switch floor transformation project">
+          <div class="ba-inline-switcher" role="group" aria-label="Switch epoxy project project">
             {floorShowcases.map((item, idx) => (
               <button
                 type="button"
@@ -445,16 +444,16 @@ const faqSchema = {
 
             <div class="ba-row-actions">
               <a href="#estimate" class="btn btn-red" data-estimate-service="Epoxy">
-                <span>Get a floor estimate</span>
+                <span>Get an epoxy estimate</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a href={BUSINESS_INFO.smsHref} class="btn btn-secondary">
-                <span>Text us your floor</span>
+                <span>Text us a project photo</span>
               </a>
             </div>
 
             <a href="/services/epoxy/#epoxy-projects" class="arrow-link">
-              <span>See both epoxy projects</span>
+              <span>See more epoxy projects</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -624,8 +623,8 @@ const faqSchema = {
   <section class="epoxy-process-section" id="epoxy-process" aria-labelledby="epoxy-process-heading">
     <div class="container">
       <div class="epoxy-process-intro">
-        <h2 id="epoxy-process-heading" class="epoxy-process-title">How bare concrete becomes a flake floor</h2>
-        <p>Real photos from AAC jobsites. Every floor starts with the slab, and the prep is what makes the finish last.</p>
+        <h2 id="epoxy-process-heading" class="epoxy-process-title">How we apply a flake epoxy finish</h2>
+        <p>Real photos from AAC jobsites. Every epoxy project starts with the slab, and the prep is what makes the finish last.</p>
       </div>
       <ol class="epoxy-stages">
         {processStages.map((stage, idx) => (
@@ -1644,10 +1643,10 @@ const faqSchema = {
     color: #fff;
   }
 
-  /* Services: four photo cards, each preselecting the hero form */
+  /* Services: three photo cards, each preselecting the hero form */
   .service-cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
@@ -1987,9 +1986,6 @@ const faqSchema = {
   }
 
   @media (max-width: 1100px) {
-    .service-cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
     .epoxy-stages {
       grid-template-columns: repeat(2, minmax(0, 1fr));
