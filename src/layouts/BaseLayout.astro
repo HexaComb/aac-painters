@@ -192,7 +192,7 @@ const extraSchemas = structuredData
             {brand.phoneDisplay}
           </a>
           <a href="#quote-builder" class="header-estimate-pill">
-            <span>Get a Free Estimate</span>
+            <span><span class="pill-lead">Get a </span>Free Estimate</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -427,6 +427,7 @@ const extraSchemas = structuredData
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+    white-space: nowrap;
     color: var(--text-light);
     transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
@@ -542,9 +543,19 @@ const extraSchemas = structuredData
     }
   }
 
+  @media (max-width: 480px) {
+    .pill-lead {
+      display: none;
+    }
+  }
+
   @media (max-width: 640px) {
     .header-phone {
       display: none;
+    }
+
+    .header-estimate-pill {
+      padding: 0.6rem 1rem;
     }
 
     .footer-top {
