@@ -29,6 +29,8 @@ const ogImageUrl = new URL(ogImageResolved, brand.domain).toString();
 const isBrandCard = ogImage === '/images/brand/aac-og.png';
 const ogImageAlt = isBrandCard ? 'AAC Painters — Quality paint. Lasting results. Painting and surface preparation. (209) 485-5103.' : title;
 const currentPath = Astro.url.pathname;
+// The homepage has the short estimate form in its hero; other pages use the full form.
+const estimateHref = currentPath === '/' ? '#estimate' : '#quote-builder';
 
 // Logo served at 224px wide (2x its largest 112px display size), WebP.
 const logoUrl = await optimizedImageUrl('/images/brand/aac-painters-logo.png', 224);
@@ -191,7 +193,7 @@ const extraSchemas = structuredData
           <a href={brand.phoneHref} class="header-phone" aria-label={`Call ${brand.phoneDisplay}`}>
             {brand.phoneDisplay}
           </a>
-          <a href="#quote-builder" class="header-estimate-pill">
+          <a href={estimateHref} class="header-estimate-pill">
             <span><span class="pill-lead">Get a </span>Free Estimate</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
@@ -366,7 +368,7 @@ const extraSchemas = structuredData
   .main-nav {
     display: flex;
     align-items: center;
-    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    gap: clamp(1rem, 1.8vw, 2.25rem);
   }
 
   .nav-link {
@@ -377,6 +379,7 @@ const extraSchemas = structuredData
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    white-space: nowrap;
     color: var(--text-light-secondary);
   }
 
@@ -407,6 +410,7 @@ const extraSchemas = structuredData
     font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 600;
+    white-space: nowrap;
     color: var(--text-light-secondary);
   }
 
@@ -421,7 +425,8 @@ const extraSchemas = structuredData
     gap: 0.55rem;
     padding: 0.65rem 1.25rem;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border: 1px solid #c8102e;
+    background-color: #c8102e;
     font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 700;
@@ -433,9 +438,9 @@ const extraSchemas = structuredData
   }
 
   .header-estimate-pill:hover {
-    background-color: var(--aac-blue);
-    border-color: var(--aac-blue);
-    color: var(--bg-dark-deep);
+    background-color: #a50d26;
+    border-color: #a50d26;
+    color: var(--text-light);
   }
 
   /* Dark Slate Footer */
@@ -537,7 +542,7 @@ const extraSchemas = structuredData
     max-width: none;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1240px) {
     .main-nav {
       display: none;
     }

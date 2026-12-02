@@ -1,0 +1,477 @@
+---
+/**
+ * Short estimate form for the homepage hero: project, city, name, phone.
+ * Posts to /api/quote with the same Turnstile action as the full
+ * QuoteBuilderForm. Turnstile loads on the first interaction so it stays off
+ * the critical path.
+ *
+ * Other parts of the page can fill it:
+ * - links with data-estimate-service="<quoteServices value>" preselect a project
+ * - forms with data-callback-form copy their name/phone in and scroll here
+ */
+import { brand } from '../data/siteData';
+import { quoteServices } from '../data/quoteOptions';
+
+const turnstileSiteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ||
+  (import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAAAAGWVF4uwEIytYDUv');
+---
+
+<form
+  id="estimate"
+  class="estimate-white-card hero-estimate-card"
+  action="/api/quote"
+  method="POST"
+  novalidate
+  aria-labelledby="hero-estimate-heading"
+  data-hero-estimate
+>
+  <h2 id="hero-estimate-heading" class="hero-estimate-title">Get your free estimate</h2>
+  <p class="hero-estimate-lead">Tell us what you need. We'll call to set up a walkthrough.</p>
+  <p class="hero-estimate-handoff" data-handoff-note hidden>Almost done. Pick your project and city, then send.</p>
+
+  <div class="hero-field">
+    <label for="hero-service">What's the project?</label>
+    <select id="hero-service" name="services" required>
+      <option value="" selected disabled>Choose a project</option>
+      {quoteServices.map((service) => (
+        <option value={service.value}>{service.label}</option>
+      ))}
+    </select>
+    <p class="hero-field-error" id="hero-service-error" hidden>Choose the project you need.</p>
+  </div>
+
+  <div class="hero-field">
+    <label for="hero-city">City or ZIP</label>
+    <input id="hero-city" name="city" type="text" autocomplete="address-level2" placeholder="Patterson, 95363" minlength="2" maxlength="120" required />
+    <p class="hero-field-error" id="hero-city-error" hidden>Enter the project city or ZIP.</p>
+  </div>
+
+  <div class="hero-field-row">
+    <div class="hero-field">
+      <label for="hero-name">Name</label>
+      <input id="hero-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" required />
+      <p class="hero-field-error" id="hero-name-error" hidden>Enter your name.</p>
+    </div>
+    <div class="hero-field">
+      <label for="hero-phone">Phone</label>
+      <input id="hero-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required />
+      <p class="hero-field-error" id="hero-phone-error" hidden>Enter a 10-digit phone number.</p>
+    </div>
+  </div>
+
+  <div class="hero-honeypot" aria-hidden="true">
+    <label for="hero-company-website">Company website</label>
+    <input type="text" id="hero-company-website" name="companyWebsite" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {turnstileSiteKey && (
+    <div class="hero-turnstile" data-hero-turnstile data-sitekey={turnstileSiteKey} data-action="quote_estimate"></div>
+  )}
+
+  <button type="submit" class="hero-estimate-submit" data-hero-submit>
+    <span>Request my estimate</span>
+    <span aria-hidden="true">&rarr;</span>
+  </button>
+
+  <p class="hero-estimate-alt">Rather talk? <a href={brand.phoneHref}>{brand.phoneDisplay}</a></p>
+  <p class="hero-estimate-feedback" role="status" aria-live="polite" data-hero-feedback hidden></p>
+</form>
+
+<style>
+  .hero-estimate-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 2.25rem 2.5rem 1.75rem 2rem;
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    scroll-margin-top: 7.5rem;
+  }
+
+  .hero-estimate-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+  }
+
+  .hero-estimate-lead {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-dark-secondary);
+  }
+
+  .hero-estimate-handoff {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border-radius: 4px;
+    background-color: #fff6d9;
+    color: #5c4300;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .hero-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .hero-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark-secondary);
+  }
+
+  .hero-field input,
+  .hero-field select {
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    padding: 0 0.75rem;
+    border: 1.5px solid #cfd6df;
+    border-radius: 4px;
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .hero-field input::placeholder {
+    color: var(--text-dark-muted);
+  }
+
+  .hero-field input:focus-visible,
+  .hero-field select:focus-visible {
+    outline: 2px solid var(--aac-blue-deep);
+    outline-offset: 1px;
+    border-color: var(--aac-blue-deep);
+  }
+
+  .hero-field [aria-invalid='true'] {
+    border-color: #c8102e;
+  }
+
+  .hero-field-error {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #b00d28;
+  }
+
+  .hero-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .hero-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .hero-turnstile:empty {
+    display: none;
+  }
+
+  .hero-estimate-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3.4rem;
+    margin-top: 0.25rem;
+    border: 0;
+    border-radius: 4px;
+    background-color: #c8102e;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+  }
+
+  .hero-estimate-submit:hover:not(:disabled) {
+    background-color: #a50d26;
+  }
+
+  .hero-estimate-submit:focus-visible {
+    outline: 3px solid var(--aac-blue-deep);
+    outline-offset: 2px;
+  }
+
+  .hero-estimate-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .hero-estimate-alt {
+    margin: 0;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--text-dark-muted);
+  }
+
+  .hero-estimate-alt a {
+    font-weight: 700;
+    color: var(--aac-blue-deep);
+  }
+
+  .hero-estimate-feedback {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-estimate-feedback.is-success {
+    background-color: #e9f7ec;
+    color: #145c2a;
+  }
+
+  .hero-estimate-feedback.is-error {
+    background-color: #fdecef;
+    color: #8d0b21;
+  }
+
+  .hero-estimate-feedback a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    .hero-estimate-card {
+      padding: 1.75rem 1.5rem 1.5rem 1.25rem;
+    }
+
+    .hero-field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { getQuoteService, isValidPhone } from '../data/quoteOptions';
+  import { trackEvent } from '../scripts/analytics';
+
+  type TurnstileApi = {
+    render: (el: HTMLElement, options: Record<string, unknown>) => string;
+    reset: (id: string) => void;
+    getResponse: (id: string) => string | undefined;
+  };
+
+  const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  const FALLBACK = 'Please call or text (209) 485-5103.';
+  const getTurnstile = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile;
+
+  function initHeroEstimate() {
+    const form = document.querySelector<HTMLFormElement>('[data-hero-estimate]');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = 'true';
+
+    const service = form.querySelector<HTMLSelectElement>('#hero-service')!;
+    const city = form.querySelector<HTMLInputElement>('#hero-city')!;
+    const name = form.querySelector<HTMLInputElement>('#hero-name')!;
+    const phone = form.querySelector<HTMLInputElement>('#hero-phone')!;
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-hero-submit]')!;
+    const feedback = form.querySelector<HTMLElement>('[data-hero-feedback]')!;
+    const handoffNote = form.querySelector<HTMLElement>('[data-handoff-note]')!;
+    const turnstileEl = form.querySelector<HTMLElement>('[data-hero-turnstile]');
+
+    let widgetId: string | null = null;
+    let token = '';
+    let scriptLoading = false;
+    let submitting = false;
+
+    const checks: Array<[HTMLInputElement | HTMLSelectElement, () => boolean]> = [
+      [service, () => Boolean(service.value && getQuoteService(service.value))],
+      [city, () => city.value.trim().length >= 2],
+      [name, () => name.value.trim().length >= 2],
+      [phone, () => isValidPhone(phone.value.trim())],
+    ];
+
+    const setValidity = (field: HTMLInputElement | HTMLSelectElement, ok: boolean) => {
+      const error = form.querySelector<HTMLElement>(`#${field.id}-error`);
+      if (error) error.hidden = ok;
+      if (ok) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      } else {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', `${field.id}-error`);
+      }
+    };
+
+    checks.forEach(([field, check]) => {
+      field.addEventListener('blur', () => {
+        if (field.value) setValidity(field, check());
+      });
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') setValidity(field, check());
+      });
+    });
+
+    const showFeedback = (kind: 'success' | 'error', message: string, smsLink?: string) => {
+      feedback.hidden = false;
+      feedback.className = `hero-estimate-feedback is-${kind}`;
+      feedback.textContent = message;
+      if (smsLink) {
+        feedback.append(' ');
+        const link = document.createElement('a');
+        link.href = smsLink;
+        link.textContent = 'Text your request instead';
+        feedback.append(link);
+      }
+    };
+
+    const renderTurnstile = () => {
+      const api = getTurnstile();
+      if (!turnstileEl || widgetId || !api) return;
+      widgetId = api.render(turnstileEl, {
+        sitekey: turnstileEl.dataset.sitekey,
+        action: turnstileEl.dataset.action || 'quote_estimate',
+        theme: 'light',
+        size: 'flexible',
+        'refresh-expired': 'auto',
+        callback: (value: string) => { token = value; },
+        'expired-callback': () => { token = ''; },
+        'timeout-callback': () => { token = ''; },
+        'error-callback': () => {
+          token = '';
+          showFeedback('error', `Security verification could not load. ${FALLBACK}`);
+        },
+      });
+    };
+
+    const ensureTurnstile = () => {
+      if (!turnstileEl || widgetId) return;
+      if (getTurnstile()) return renderTurnstile();
+      if (scriptLoading) return;
+      scriptLoading = true;
+      const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT_SRC}"]`);
+      if (existing) {
+        existing.addEventListener('load', renderTurnstile, { once: true });
+        // The full quote form may have loaded it already.
+        if (getTurnstile()) renderTurnstile();
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = TURNSTILE_SCRIPT_SRC;
+      script.async = true;
+      script.addEventListener('load', renderTurnstile, { once: true });
+      script.addEventListener('error', () => {
+        scriptLoading = false;
+        showFeedback('error', `Security verification could not load. ${FALLBACK}`);
+      }, { once: true });
+      document.head.appendChild(script);
+    };
+
+    form.addEventListener('focusin', ensureTurnstile);
+    form.addEventListener('pointerdown', ensureTurnstile);
+
+    const resetTurnstile = () => {
+      token = '';
+      const api = getTurnstile();
+      if (widgetId && api) {
+        try { api.reset(widgetId); } catch { /* widget not mounted yet */ }
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitting) return;
+
+      let firstInvalid: HTMLInputElement | HTMLSelectElement | null = null;
+      for (const [field, check] of checks) {
+        const ok = check();
+        setValidity(field, ok);
+        if (!ok && !firstInvalid) firstInvalid = field;
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      ensureTurnstile();
+      const api = getTurnstile();
+      const currentToken = (token || (widgetId && api ? api.getResponse(widgetId) : '') || '').trim();
+      if (turnstileEl && !currentToken) {
+        showFeedback('error', 'Finishing the security check. Please press send again in a moment.');
+        return;
+      }
+
+      submitting = true;
+      submitBtn.disabled = true;
+      feedback.hidden = true;
+
+      const payload: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
+      if (currentToken) payload['cf-turnstile-response'] = currentToken;
+
+      try {
+        const response = await fetch('/api/quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json();
+        if (response.ok && result.ok) {
+          trackEvent({ name: 'generate_lead', parameters: { form_id: 'hero-estimate-form', form_name: 'Hero Estimate' } });
+          showFeedback('success', `Estimate request sent (Ref ${result.quoteId}). ${result.message ?? ''}`.trim());
+          form.reset();
+          handoffNote.hidden = true;
+        } else {
+          const sms = typeof result.smsLink === 'string' && result.smsLink.startsWith('sms:+12094855103?') ? result.smsLink : undefined;
+          showFeedback('error', result.error || `Could not send your request. ${FALLBACK}`, sms);
+        }
+      } catch {
+        showFeedback('error', `Could not confirm delivery. ${FALLBACK}`);
+      } finally {
+        resetTurnstile();
+        submitting = false;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Service cards and buttons elsewhere on the page preselect a project.
+    document.addEventListener('click', (event) => {
+      const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-estimate-service]');
+      const value = trigger?.dataset.estimateService;
+      if (value && getQuoteService(value)) {
+        service.value = value;
+        setValidity(service, true);
+      }
+    });
+
+    // The closing "Call me back" form hands its name and phone to this form.
+    document.querySelectorAll<HTMLFormElement>('[data-callback-form]').forEach((callback) => {
+      callback.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = new FormData(callback);
+        name.value = String(data.get('name') ?? '').trim();
+        phone.value = String(data.get('phone') ?? '').trim();
+        handoffNote.hidden = false;
+        form.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        const next = !service.value ? service : !city.value ? city : !name.value ? name : !phone.value ? phone : service;
+        next.focus({ preventScroll: true });
+        ensureTurnstile();
+      });
+    });
+  }
+
+  initHeroEstimate();
+  document.addEventListener('astro:page-load', initHeroEstimate);
+</script>

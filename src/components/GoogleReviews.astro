@@ -1,40 +1,76 @@
 ---
 const googleUrl = 'https://www.google.com/maps?cid=2604929101649362691&hl=en&gl=US';
+// chip/swatch/ink only style the paint-chip card top; the review text is unchanged.
 const reviews = [
-  { author: 'Nena Ayala', date: '2025-04-15', displayDate: 'April 2025', text: 'The whole process from start to finish was exceptional. Our 20 year old home looks brand new!', excerpt: false },
-  { author: 'Sonya Paz', date: '2024-11-01', displayDate: 'November 2024', text: 'Great communication and was on time for each day there were here.', excerpt: true },
-  { author: 'Croff Baker', date: '2024-04-19', displayDate: 'April 2024', text: "It's nice to find people who are enthusiastic & professional.", excerpt: true }
+  { author: 'Nena Ayala', date: '2025-04-15', displayDate: 'April 2025', text: 'The whole process from start to finish was exceptional. Our 20 year old home looks brand new!', excerpt: false, chip: 'Brand New Home', swatch: '#c8102e', ink: '#ffffff', tilt: -2 },
+  { author: 'Sonya Paz', date: '2024-11-01', displayDate: 'November 2024', text: 'Great communication and was on time for each day there were here.', excerpt: true, chip: 'Right On Time', swatch: '#1f9a45', ink: '#ffffff', tilt: 1.5 },
+  { author: 'Croff Baker', date: '2024-04-19', displayDate: 'April 2024', text: "It's nice to find people who are enthusiastic & professional.", excerpt: true, chip: 'Pro Grade Gold', swatch: '#fcbb1f', ink: '#111720', tilt: -1 }
 ];
 // Verified against the Google profile on 2026-11-16. Do not synthesize reviews or
 // import third-party ratings into LocalBusiness review/aggregateRating markup.
 ---
 <section id="reviews" class="google-reviews" aria-labelledby="google-reviews-title">
   <div class="container">
-    <p class="eyebrow">From our customers</p>
-    <h2 id="google-reviews-title">Good work. In their words.</h2>
-    <p class="intro">A few experiences shared by AAC customers on Google.</p>
-    <div class="review-grid">
-      {reviews.map(review => <figure class="review-card">
-        <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
-        <blockquote><p>{review.text}</p></blockquote>
-        <figcaption><strong>{review.author}</strong><span><time datetime={review.date}>{review.displayDate}</time> · Google review{review.excerpt ? ' excerpt' : ''}</span></figcaption>
-      </figure>)}
+    <div class="reviews-head">
+      <div>
+        <p class="eyebrow">From our customers</p>
+        <h2 id="google-reviews-title">Good work. In their words.</h2>
+        <p class="intro">A few experiences shared by AAC customers on Google.</p>
+      </div>
+      <a class="review-link" href={googleUrl} target="_blank" rel="noopener noreferrer">Read reviews on Google <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="review-link" href={googleUrl} target="_blank" rel="noopener noreferrer">Read reviews on Google <span aria-hidden="true">↗</span></a>
+    <div class="review-line">
+      <span class="review-wire" aria-hidden="true"></span>
+      <div class="review-grid">
+        {reviews.map(review => <div class="review-hang" style={`--tilt: ${review.tilt}deg;`}>
+          <span class="review-string" aria-hidden="true"></span>
+          <span class="review-clip" aria-hidden="true"></span>
+          <figure class="review-card">
+            <div class="review-chip" style={`background-color: ${review.swatch}; color: ${review.ink};`}>
+              <span class="review-chip-name" aria-hidden="true">{review.chip}</span>
+              <p class="stars" aria-label="5 out of 5 stars">★★★★★</p>
+            </div>
+            <blockquote><p>{review.text}</p></blockquote>
+            <figcaption><strong>{review.author}</strong><span><time datetime={review.date}>{review.displayDate}</time> · Google review{review.excerpt ? ' excerpt' : ''}</span></figcaption>
+          </figure>
+        </div>)}
+      </div>
+    </div>
   </div>
 </section>
 <style>
-  .google-reviews { padding: clamp(3rem, 7vw, 6rem) 0; background: #f4f7fa; color: #142c40; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: .8rem; color: #175e8a; }
-  h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.1; margin: .7rem 0; }
-  .intro { color: #465e70; margin-bottom: 2rem; }
-  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .review-card { margin: 0; background: white; border: 1px solid #dce5ed; border-radius: 1rem; padding: 1.7rem; display: flex; flex-direction: column; }
-  .stars { color: #8a6000; letter-spacing: .13em; margin: 0 0 1rem; }
-  blockquote { margin: 0 0 1.5rem; font-size: 1.1rem; line-height: 1.65; flex: 1; }
+  .google-reviews { position: relative; padding: clamp(4rem, 7vw, 5.5rem) 1.5rem; background: var(--bg-dark); color: var(--text-light); }
+  .reviews-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.5rem; }
+  .eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: .85rem; color: #7cc7ee; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.025em; margin: .6rem 0; color: var(--text-light); }
+  .intro { margin: 0; color: var(--text-light-secondary); }
+  .review-link { color: #7cc7ee; font-weight: 700; text-underline-offset: .25em; }
+  .review-link:hover { color: var(--text-light); }
+
+  /* Paint chips hanging from a wire */
+  .review-line { position: relative; padding-top: 0.5rem; }
+  .review-wire { position: absolute; left: -1.5rem; right: -1.5rem; top: 0.5rem; height: 2px; background: #3a4a42; }
+  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; }
+  .review-hang { display: flex; flex-direction: column; align-items: center; transform: rotate(var(--tilt)); transform-origin: top center; }
+  .review-string { width: 2px; height: 2.1rem; background: #5b6b5f; }
+  .review-clip { position: relative; z-index: 1; width: 1.6rem; height: 0.9rem; margin-bottom: -0.45rem; border-radius: 3px; background: #c9ced6; box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+  .review-card { display: flex; flex-direction: column; width: 100%; margin: 0; overflow: hidden; background: #fff; color: var(--text-dark); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+  .review-chip { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; min-height: 4.5rem; padding: 1.6rem 1.5rem 1.1rem; }
+  .review-chip-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+  .stars { margin: 0; letter-spacing: .13em; font-size: 1rem; white-space: nowrap; }
+  blockquote { flex: 1; margin: 0; padding: 1.4rem 1.5rem .6rem; font-size: 1.1rem; line-height: 1.6; }
   blockquote p { margin: 0; }
-  figcaption { display: grid; gap: .3rem; }
-  figcaption span { color: #526878; font-size: .85rem; }
-  .review-link { display: inline-block; margin-top: 1.75rem; color: #14597f; font-weight: 700; text-underline-offset: .25em; }
-  @media (max-width: 760px) { .review-grid { grid-template-columns: 1fr; } }
+  figcaption { display: grid; gap: .3rem; padding: 0 1.5rem 1.4rem; }
+  figcaption span { color: var(--text-dark-muted); font-size: .875rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .review-hang { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .review-hang:hover { transform: rotate(0deg); }
+  }
+
+  @media (max-width: 860px) {
+    .review-grid { grid-template-columns: 1fr; gap: 1rem; max-width: 30rem; margin-inline: auto; }
+    .review-wire { display: none; }
+    .review-hang:not(:first-child) .review-string { height: 1.25rem; }
+  }
 </style>

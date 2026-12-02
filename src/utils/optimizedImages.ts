@@ -25,6 +25,9 @@ import tacoBellStorefrontBefore from '../assets/projects/taco-bell-storefront-be
 import tacoBellStorefrontMasking from '../assets/projects/taco-bell-storefront-masking.jpg';
 import tacoBellSideWallPainting from '../assets/projects/taco-bell-side-wall-painting.jpg';
 import aacPaintersLogo from '../assets/brand/aac-painters-logo.png';
+import warehouseFloorBefore from '../assets/projects/warehouse-floor-before.jpeg';
+import warehouseFloorGrindingDust from '../assets/projects/warehouse-floor-grinding-dust.png';
+import autoShopFloorPatched from '../assets/projects/auto-shop-floor-patched.png';
 
 const OPTIMIZED_ASSETS: Record<string, ImageMetadata> = {
   '/images/projects/auto-shop-epoxy-floor-after.png': autoShopEpoxyFloorAfter,
@@ -40,6 +43,9 @@ const OPTIMIZED_ASSETS: Record<string, ImageMetadata> = {
   '/images/projects/taco-bell-storefront-before.jpg': tacoBellStorefrontBefore,
   '/images/projects/taco-bell-storefront-masking.jpg': tacoBellStorefrontMasking,
   '/images/projects/taco-bell-side-wall-painting.jpg': tacoBellSideWallPainting,
+  '/images/projects/warehouse-floor-before.jpeg': warehouseFloorBefore,
+  '/images/projects/warehouse-floor-grinding-dust.png': warehouseFloorGrindingDust,
+  '/images/projects/auto-shop-floor-patched.png': autoShopFloorPatched,
 };
 
 /**
