@@ -6,6 +6,7 @@ import PattersonServiceFocus from '../components/PattersonServiceFocus.astro';
 import FieldReelsSection from '../components/FieldReelsSection.astro';
 import QuoteBuilderForm from '../components/QuoteBuilderForm.astro';
 import HeroEstimateForm from '../components/HeroEstimateForm.astro';
+import ChristmasLights from '../components/holiday/ChristmasLights.astro';
 import {
   BUSINESS_INFO,
   brand,
@@ -264,6 +265,7 @@ const faqSchema = {
     <div class="spectrum-bar" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </div>
+    <ChristmasLights class="hero-xmas-lights" count={32} />
   </section>
 
   <!-- 2a. "WHAT CAN WE HELP WITH?" PHOTO CARDS: each preselects the hero estimate form -->
@@ -707,7 +709,7 @@ const faqSchema = {
     <div class="container callback-inner">
       <div class="callback-copy">
         <h2 id="callback-heading" class="callback-title">Ready to transform <span>your space?</span></h2>
-        <p class="callback-lead">Book your walkthrough and we'll call you back to set a time.</p>
+        <p class="callback-lead">Book your walkthrough now and get on the calendar for the new year.</p>
       </div>
       <form class="callback-form" data-callback-form novalidate>
         <div class="callback-field">

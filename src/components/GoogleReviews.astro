@@ -1,4 +1,5 @@
 ---
+import ChristmasLights from './holiday/ChristmasLights.astro';
 const googleUrl = 'https://www.google.com/maps?cid=2604929101649362691&hl=en&gl=US';
 // chip/swatch/ink only style the paint-chip card top; the review text is unchanged.
 const reviews = [
@@ -21,6 +22,7 @@ const reviews = [
     </div>
     <div class="review-line">
       <span class="review-wire" aria-hidden="true"></span>
+      <ChristmasLights class="review-xmas-lights" count={36} />
       <div class="review-grid">
         {reviews.map(review => <div class="review-hang" style={`--tilt: ${review.tilt}deg;`}>
           <span class="review-string" aria-hidden="true"></span>
