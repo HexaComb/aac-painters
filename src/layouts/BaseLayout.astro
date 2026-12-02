@@ -1,7 +1,11 @@
 ---
 import '../styles/global.css';
+import '../components/holiday/holiday.css';
 import { brand, seoServiceAreas } from '../data/siteData';
 import { optimizedImageUrl } from '../utils/optimizedImages';
+import HolidayGreetingBar from '../components/holiday/HolidayGreetingBar.astro';
+import ChristmasLights from '../components/holiday/ChristmasLights.astro';
+import HolidayFooterGreeting from '../components/holiday/HolidayFooterGreeting.astro';
 
 export interface Props {
   title?: string;
@@ -76,7 +80,7 @@ const extraSchemas = structuredData
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="xmas-theme">
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
@@ -158,6 +162,8 @@ const extraSchemas = structuredData
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3ZWT8VH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <HolidayGreetingBar />
+
     <!-- Dark Slate Navigation Header (Matching Reference Mockup) -->
     <header class="site-header">
       <div class="container header-inner">
@@ -191,11 +197,14 @@ const extraSchemas = structuredData
           </a>
         </div>
       </div>
+      <ChristmasLights class="header-xmas-lights" />
     </header>
 
     <main id="main-content">
       <slot />
     </main>
+
+    <HolidayFooterGreeting />
 
     <!-- 4-Color AAC Spectrum Divider Bar Above Footer -->
     <div class="spectrum-bar" aria-hidden="true">
@@ -327,6 +336,13 @@ const extraSchemas = structuredData
     gap: 1.5rem;
     min-height: 5.25rem;
     padding-block: 0.35rem;
+  }
+
+  .site-header :global(.header-xmas-lights) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 3px);
   }
 
   .brand-logo {

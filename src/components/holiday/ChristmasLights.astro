@@ -1,0 +1,129 @@
+---
+/**
+ * A string of C9 Christmas bulbs in the four AAC spectrum colors, hung on a
+ * sagging wire. Purely decorative (aria-hidden, no pointer events).
+ */
+export interface Props {
+  count?: number;
+  class?: string;
+}
+
+const { count = 28, class: className } = Astro.props;
+const colors = ['red', 'green', 'blue', 'yellow'];
+const bulbs = Array.from({ length: count }, (_, i) => ({
+  color: colors[i % colors.length],
+  twinkle: i % 3 === 1,
+  delay: ((i * 7) % 11) * -0.41,
+  tilt: i % 2 === 0 ? -7 : 6,
+}));
+---
+
+<div class:list={['xmas-lights', className]} aria-hidden="true">
+  {bulbs.map((bulb) => (
+    <span class="xmas-seg">
+      <svg class="xmas-wire" viewBox="0 0 100 20" preserveAspectRatio="none">
+        <path d="M0 2 Q50 22 100 2" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span
+        class:list={['xmas-bulb', `xmas-bulb--${bulb.color}`, { 'is-twinkling': bulb.twinkle }]}
+        style={`--tilt: ${bulb.tilt}deg; --delay: ${bulb.delay}s;`}
+      >
+        <svg viewBox="0 0 16 28" width="14" height="25">
+          <rect class="xmas-socket" x="4.75" y="0" width="6.5" height="7.5" rx="1.2" />
+          <path class="xmas-glass" d="M8 6.5C12.6 6.5 13.9 12.5 13.2 17.6 12.4 23 10.2 27.4 8 27.4S3.6 23 2.8 17.6C2.1 12.5 3.4 6.5 8 6.5Z" />
+          <ellipse class="xmas-shine" cx="5.9" cy="13.4" rx="1.25" ry="3.3" />
+        </svg>
+      </span>
+    </span>
+  ))}
+</div>
+
+<style>
+  .xmas-lights {
+    --xmas-wire: #1c2f24;
+    display: flex;
+    width: 100%;
+    height: 44px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .xmas-seg {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 20px;
+  }
+
+  .xmas-wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .xmas-wire path {
+    fill: none;
+    stroke: var(--xmas-wire);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* Bulb hangs from the lowest point of each sag (60% of the segment height). */
+  .xmas-bulb {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    display: block;
+    width: 14px;
+    height: 25px;
+    margin-left: -7px;
+    transform: rotate(var(--tilt));
+    transform-origin: 50% 0;
+  }
+
+  .xmas-bulb svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 5px var(--glow)) drop-shadow(0 4px 14px var(--glow));
+  }
+
+  .xmas-socket {
+    fill: #233a2c;
+  }
+
+  .xmas-glass {
+    fill: var(--bulb);
+  }
+
+  .xmas-shine {
+    fill: #fff;
+    opacity: 0.55;
+  }
+
+  .xmas-bulb--red { --bulb: #ff3346; --glow: rgba(255, 51, 70, 0.62); }
+  .xmas-bulb--green { --bulb: #5fd35a; --glow: rgba(95, 211, 90, 0.55); }
+  .xmas-bulb--blue { --bulb: #2cbdf5; --glow: rgba(44, 189, 245, 0.6); }
+  .xmas-bulb--yellow { --bulb: #ffc928; --glow: rgba(255, 201, 40, 0.62); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .xmas-bulb.is-twinkling svg {
+      animation: xmas-twinkle 3.4s ease-in-out var(--delay) infinite;
+    }
+  }
+
+  @keyframes xmas-twinkle {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 2px 5px var(--glow)) drop-shadow(0 4px 14px var(--glow)); }
+    45% { opacity: 0.5; filter: drop-shadow(0 1px 2px var(--glow)); }
+    55% { opacity: 0.55; filter: drop-shadow(0 1px 2px var(--glow)); }
+  }
+
+  @media (max-width: 1024px) {
+    .xmas-seg:nth-child(n + 19) { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .xmas-seg:nth-child(n + 11) { display: none; }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { brand } from '../../data/siteData';
+import Snowflake from './Snowflake.astro';
+
+const firstName = brand.president.split(' ')[0];
+---
+
+<div class="xmas-greeting-bar">
+  <Snowflake class="xmas-greeting-flake" />
+  <p>
+    Merry Christmas from <span class="xmas-greeting-long">{firstName} &amp; </span>the AAC<span class="xmas-greeting-long"> Painters</span> crew
+  </p>
+  <Snowflake class="xmas-greeting-flake" />
+</div>
+
+<style>
+  .xmas-greeting-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    background-color: #0c2419;
+    color: #f7efe0;
+    text-align: center;
+  }
+
+  .xmas-greeting-bar p {
+    max-width: none;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  .xmas-greeting-flake {
+    flex-shrink: 0;
+    color: #fcbb1f;
+  }
+
+  @media (max-width: 560px) {
+    .xmas-greeting-bar {
+      gap: 0.5rem;
+      padding-block: 0.5rem;
+    }
+
+    .xmas-greeting-long {
+      display: none;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .xmas-greeting-flake {
+      display: none;
+    }
+  }
+</style>

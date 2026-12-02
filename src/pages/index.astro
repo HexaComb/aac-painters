@@ -11,6 +11,7 @@ import {
   faqItems
 } from '../data/siteData';
 import { optimizedImageUrl, optimizedBeforeAfterPair } from '../utils/optimizedImages';
+import HolidaySnow from '../components/holiday/HolidaySnow.astro';
 
 const gallery = await Promise.all(beforeAfterGallery.map(optimizedBeforeAfterPair));
 
@@ -21,7 +22,11 @@ const heroSloganLines = [
   ['Preserving', 'the', 'past,'],
   ['inspiring', 'the', 'future.']
 ];
-const heroPaintColors = ['red', 'blue', 'yellow'];
+// Christmas: slogan words alternate red and green, offset per line.
+const heroPaintColors = [
+  ['red', 'green', 'red'],
+  ['green', 'red', 'green']
+];
 
 function showcase(id: string, label: string, kicker: string, video?: string) {
   const pair = gallery.find((item) => item.id === id);
@@ -91,6 +96,7 @@ const faqSchema = {
         <track kind="captions" src="/videos/before-after-video.vtt" srclang="en" label="English" />
       </video>
       <div class="hero-scrim" aria-hidden="true"></div>
+      <HolidaySnow />
     </div>
 
     <!-- Inline SVG Mask & Contractor Paintbrush Definitions (Modern Web Guidance: complex-shapes) -->
@@ -170,7 +176,7 @@ const faqSchema = {
             <span class="hero-title-line">
               {words.map((word, wordIndex) => (
                 <>
-                  <span class={`paint-word paint-word--${heroPaintColors[wordIndex]}`} style={`--stroke-idx: ${lineIndex * 3 + wordIndex};`}>
+                  <span class={`paint-word paint-word--${heroPaintColors[lineIndex][wordIndex]}`} style={`--stroke-idx: ${lineIndex * 3 + wordIndex};`}>
                     <span class="paint-stroke-underlay" aria-hidden="true"></span>
                     <span class="paint-splatters" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="paint-word-reveal">
@@ -726,6 +732,13 @@ const faqSchema = {
     --word-ink: #f41e42;
     --word-deep: #9c0d24;
     --word-swath-end: var(--aac-green);  /* #9DBE39 Logo Green */
+  }
+
+  .paint-word--green {
+    --word-paint: #1f9a45;
+    --word-ink: #3ccf63;
+    --word-deep: #0b5a25;
+    --word-swath-end: #1f9a45;
   }
 
   .paint-word--blue {

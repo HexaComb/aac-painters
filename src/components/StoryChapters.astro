@@ -1,4 +1,6 @@
 ---
+import ChristmasLights from './holiday/ChristmasLights.astro';
+import HolidaySnow from './holiday/HolidaySnow.astro';
 import { commercialExteriorStory as commercialExteriorStoryRaw, brand } from '../data/siteData';
 import { optimizedImageUrl } from '../utils/optimizedImages';
 
@@ -15,7 +17,9 @@ const commercialExteriorStory = await resolveStory(commercialExteriorStoryRaw);
 ---
 
 <!-- PART 1: DARK SLATE "WHY CHOOSE US" BAND (Exact Mockup Layout) -->
-<section class="why-choose-section" id="why-choose-us" aria-labelledby="why-choose-heading">
+<section class="why-choose-section xmas-snow-host" id="why-choose-us" aria-labelledby="why-choose-heading">
+  <ChristmasLights class="xmas-section-lights" count={30} />
+  <HolidaySnow />
   <div class="container">
     <div class="why-grid">
       <!-- Left Column: Headline + Story -->

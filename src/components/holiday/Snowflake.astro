@@ -1,0 +1,27 @@
+---
+export interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 14, class: className } = Astro.props;
+const arms = [0, 60, 120, 180, 240, 300];
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  {arms.map((deg) => (
+    <g transform={`rotate(${deg} 12 12)`}>
+      <path d="M12 12V2.5M9.2 4.6 12 7l2.8-2.4" />
+    </g>
+  ))}
+</svg>

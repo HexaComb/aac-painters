@@ -1,0 +1,73 @@
+---
+import { brand } from '../../data/siteData';
+import ChristmasLights from './ChristmasLights.astro';
+import Snowflake from './Snowflake.astro';
+---
+
+<section class="xmas-sendoff" aria-label="Season's greetings">
+  <ChristmasLights class="xmas-sendoff-lights" count={32} />
+  <div class="container xmas-sendoff-inner">
+    <Snowflake class="xmas-sendoff-flake" size={28} />
+    <p class="xmas-sendoff-title">
+      Merry Christmas <span>&amp; Happy New Year</span>
+    </p>
+    <p class="xmas-sendoff-note">
+      From {brand.president} and the whole AAC Painters crew. Thank you for trusting us with your homes and businesses this year.
+    </p>
+  </div>
+</section>
+
+<style>
+  .xmas-sendoff {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 90% at 50% 0%, rgba(252, 187, 31, 0.1), transparent 70%),
+      #0c2419;
+    color: #f7efe0;
+    overflow: hidden;
+  }
+
+  .xmas-sendoff-lights {
+    --xmas-wire: #3b5a46;
+    position: relative;
+    top: -2px;
+  }
+
+  .xmas-sendoff-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 2.25rem 4rem;
+    text-align: center;
+  }
+
+  .xmas-sendoff-flake {
+    color: #fcbb1f;
+  }
+
+  .xmas-sendoff-title {
+    max-width: none;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+    color: #f7efe0;
+  }
+
+  .xmas-sendoff-title span {
+    color: #fcbb1f;
+  }
+
+  .xmas-sendoff-note {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #d5ddcf;
+    text-wrap: pretty;
+  }
+</style>
