@@ -15,7 +15,7 @@ test('first landing is recorded once per tab across navigation and reloads', asy
     { send_to: 'G-EX8HXMVRGP', page_path: '/', landing_page: '/' },
   ]);
   await page.goto('/projects');
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Real Jobsites\. Unfiltered/ })).toBeVisible();
   expect(await events(page, 'first_landing')).toEqual([]);
   await page.reload();
   expect(await events(page, 'first_landing')).toEqual([]);
@@ -29,7 +29,7 @@ test('navigation and CTA clicks include readable names and placement without SMS
   ]);
   await page.locator('.header-estimate-pill').click();
   await expect.poll(() => events(page, 'cta_click')).toContainEqual({
-    send_to: 'G-EX8HXMVRGP', page_path: '/', link_name: 'Get a Free Estimate', link_url: 'http://127.0.0.1:4321/#quote-builder', link_location: 'header',
+    send_to: 'G-EX8HXMVRGP', page_path: '/', link_name: 'Get a Free Estimate', link_url: 'http://127.0.0.1:4321/#estimate', link_location: 'header',
   });
   await page.locator('#fullName').fill('Private Test Person');
   await page.locator('#projectDetails').fill('Private project details');

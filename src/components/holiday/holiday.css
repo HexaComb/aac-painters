@@ -1,0 +1,228 @@
+/* ==========================================================================
+   CHRISTMAS ACCENTS (site-wide)
+   Everything is scoped under :root.xmas-theme (set on <html> in BaseLayout)
+   so the overrides win over component-scoped styles and vanish with the
+   class. Reverting the holiday commit removes this file entirely.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Section label bars become mini strings of four bulbs
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .kicker-bars {
+  grid-template-columns: repeat(4, 11px);
+  align-items: start;
+  height: 15px;
+  border-radius: 0;
+  overflow: visible;
+  background: linear-gradient(#3b5a46, #3b5a46) 0 1px / 100% 1.5px no-repeat;
+}
+
+:root.xmas-theme .kicker-bars > i {
+  display: block;
+  width: 7px;
+  height: 10px;
+  margin: 2px auto 0;
+  border-top: 2px solid #2b4535;
+  border-radius: 45% 45% 50% 50% / 30% 30% 70% 70%;
+  background-color: currentColor;
+  box-shadow: 0 1px 6px currentColor;
+}
+
+:root.xmas-theme .kicker-bars > i:nth-child(1) { color: #ff3346; }
+:root.xmas-theme .kicker-bars > i:nth-child(2) { color: #5fd35a; }
+:root.xmas-theme .kicker-bars > i:nth-child(3) { color: #2cbdf5; }
+:root.xmas-theme .kicker-bars > i:nth-child(4) { color: #ffc928; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.xmas-theme .kicker-bars:not(.kicker-bars-animated) > i:nth-child(odd) {
+    animation: xmas-mini-twinkle 3.2s ease-in-out infinite;
+  }
+
+  :root.xmas-theme .kicker-bars:not(.kicker-bars-animated) > i:nth-child(3) {
+    animation-delay: -1.6s;
+  }
+}
+
+@keyframes xmas-mini-twinkle {
+  0%, 100% { opacity: 1; box-shadow: 0 1px 6px currentColor; }
+  50% { opacity: 0.55; box-shadow: 0 0 1px currentColor; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Free Estimate card wrapped like a present: ribbon on the top and right
+      edges, bow tied where they meet
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .estimate-white-card {
+  position: relative;
+  box-shadow:
+    inset 0 12px 0 #c8102e,
+    inset -12px 0 0 #c8102e,
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+:root.xmas-theme .estimate-white-card::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -36px;
+  width: 96px;
+  height: 78px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 78'%3E%3Cpath d='M44 44 30 76l9-4 5 6 6-30Z' fill='%23a10d24'/%3E%3Cpath d='M52 44l14 32-9-4-5 6-6-30Z' fill='%23a10d24'/%3E%3Cpath d='M47 38C36 18 10 6 5 20s20 26 42 20Z' fill='%23d7192f'/%3E%3Cpath d='M49 38C60 18 86 6 91 20S71 46 49 40Z' fill='%23d7192f'/%3E%3Cpath d='M47 38C35 28 17 20 13 24c6 6 20 13 34 14Z' fill='%23a10d24'/%3E%3Cpath d='M49 38c12-10 30-18 34-14-6 6-20 13-34 14Z' fill='%23a10d24'/%3E%3Crect x='40' y='31' width='16' height='15' rx='5' fill='%23e8283f'/%3E%3Cpath d='M44 35h6' stroke='%23ff8a96' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 640px) {
+  :root.xmas-theme .estimate-white-card::after {
+    right: -8px;
+    width: 80px;
+    height: 65px;
+    top: -30px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Dark sections: light snowfall behind the content, lights along the top
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .xmas-snow-host {
+  position: relative;
+  isolation: isolate;
+}
+
+:root.xmas-theme .xmas-snow-host > .container {
+  position: relative;
+  z-index: 1;
+}
+
+:root.xmas-theme .xmas-section-lights {
+  --xmas-wire: #3b5a46;
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   4. Before/after drag handle: the paintbrush becomes a Christmas tree
+      on a white disc (the slider still drives it and its wet-paint trail)
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .ba-brush-svg {
+  visibility: hidden;
+}
+
+:root.xmas-theme .ba-brush-actor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='46' fill='%23fff'/%3E%3Cg transform='translate(48 50) scale(.78) translate(-48 -48)'%3E%3Crect x='42' y='76' width='12' height='13' rx='2' fill='%237a4a22' stroke='%23090d12' stroke-width='3'/%3E%3Cpath d='M48 50 L76 79 H20 Z' fill='%231f9a45' stroke='%23090d12' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M48 32 L70 59 H26 Z' fill='%2324ad4f' stroke='%23090d12' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M48 15 L63 39 H33 Z' fill='%232bc05a' stroke='%23090d12' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M48 3 l3.2 6.6 7.2 1-5.2 5 1.3 7.2L48 19.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1Z' fill='%23fcbb1f' stroke='%23090d12' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='43' cy='34' r='3.2' fill='%23ff3346'/%3E%3Ccircle cx='55' cy='52' r='3.4' fill='%232cbdf5'/%3E%3Ccircle cx='38' cy='55' r='3.2' fill='%23fcbb1f'/%3E%3Ccircle cx='58' cy='71' r='3.6' fill='%23ff3346'/%3E%3Ccircle cx='33' cy='73' r='3.4' fill='%232cbdf5'/%3E%3Ccircle cx='47' cy='66' r='3' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero slogan: small white and gold snowflakes on word corners,
+      appearing once each word's paint stroke has landed
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .hero-title-painted .paint-word::before,
+:root.xmas-theme .hero-title-painted .paint-word:nth-child(3n + 1)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2M5.9 8.5 3 8M5.9 8.5 5 5.6M18.1 15.5l2.9.5M18.1 15.5l.9 2.9M5.9 15.5 3 16M5.9 15.5 5 18.4M18.1 8.5 21 8M18.1 8.5 19 5.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:root.xmas-theme .hero-title-painted .paint-word::before {
+  top: -0.32em;
+  left: -0.3em;
+  width: 0.42em;
+  height: 0.42em;
+}
+
+:root.xmas-theme .hero-title-painted .paint-word:nth-child(even)::before {
+  left: auto;
+  right: -0.28em;
+  width: 0.34em;
+  height: 0.34em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcbb1f' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2M5.9 8.5 3 8M5.9 8.5 5 5.6M18.1 15.5l2.9.5M18.1 15.5l.9 2.9M5.9 15.5 3 16M5.9 15.5 5 18.4M18.1 8.5 21 8M18.1 8.5 19 5.6'/%3E%3C/svg%3E");
+}
+
+:root.xmas-theme .hero-title-painted .paint-word:nth-child(3n + 1)::after {
+  right: -0.22em;
+  bottom: -0.18em;
+  width: 0.3em;
+  height: 0.3em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcbb1f' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2M5.9 8.5 3 8M5.9 8.5 5 5.6M18.1 15.5l2.9.5M18.1 15.5l.9 2.9M5.9 15.5 3 16M5.9 15.5 5 18.4M18.1 8.5 21 8M18.1 8.5 19 5.6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.xmas-theme .hero-title-painted .paint-word::before,
+  :root.xmas-theme .hero-title-painted .paint-word:nth-child(3n + 1)::after {
+    animation: xmas-flake-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stroke-delay, 0s) + 0.55s) both;
+  }
+}
+
+@keyframes xmas-flake-in {
+  from { opacity: 0; scale: 0.4; rotate: -60deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero bottom edge: a string of lights replaces the spectrum bar and
+      hangs across into the next section (no vertical clipping)
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .hero-banner {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+:root.xmas-theme .hero-bg-stage {
+  overflow: hidden;
+}
+
+:root.xmas-theme .hero-banner > .spectrum-bar {
+  display: none;
+}
+
+:root.xmas-theme .hero-xmas-lights {
+  --xmas-wire: #2b4535;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   7. Reviews: bulbs on the wire the paint chips hang from
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .review-wire {
+  display: none;
+}
+
+:root.xmas-theme .review-xmas-lights {
+  --xmas-wire: #3b5a46;
+  position: absolute;
+  left: -1.5rem;
+  right: -1.5rem;
+  top: calc(0.5rem - 2px);
+}
+
+@media (max-width: 860px) {
+  :root.xmas-theme .review-xmas-lights {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Closing callback band in holiday green
+   -------------------------------------------------------------------------- */
+:root.xmas-theme .callback-section {
+  background-color: #0c2419;
+}
+
+:root.xmas-theme .callback-section .callback-lead {
+  color: #d9d2c2;
+}

@@ -131,7 +131,7 @@ test('garage and auto shop photos load and respond to the paintbrush on both pag
     await slider.press('End');
     await expect(gallery.locator('.ba-divider')).toHaveCSS('--pos', '100%');
   }
-  await gallery.getByRole('link', { name: 'See both epoxy projects' }).click();
+  await gallery.getByRole('link', { name: 'See more epoxy projects', exact: true }).click();
   await expect(page).toHaveURL(/\/services\/epoxy\/#epoxy-projects$/);
   for (const id of ['residential-garage-masterpiece', 'auto-service-bay']) {
     const card = page.locator(`#ba-${id}`);
