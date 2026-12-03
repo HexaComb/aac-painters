@@ -15,7 +15,7 @@ test('first landing is recorded once per tab across navigation and reloads', asy
     { send_to: 'G-EX8HXMVRGP', page_path: '/', landing_page: '/' },
   ]);
   await page.goto('/projects');
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Real Jobsites\. Unfiltered/ })).toBeVisible();
   expect(await events(page, 'first_landing')).toEqual([]);
   await page.reload();
   expect(await events(page, 'first_landing')).toEqual([]);
