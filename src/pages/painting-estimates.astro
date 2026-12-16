@@ -9,8 +9,8 @@ const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after
 ---
 
 <BaseLayout
-  title="Painting Estimates in Modesto & the Central Valley | AAC Painters"
-  description="Planning a repaint in Modesto, Atwater or Antioch, or fence staining in Vacaville? See which photos, measurements and access details help AAC prepare an estimate."
+  title="Painting Estimate Guide for Modesto & the Bay Area | AAC Painters"
+  description="Get a free estimate from AAC Painters. See what to measure and photograph for a house repaint, commercial exterior or fence staining project."
   canonicalPath="/painting-estimates/"
 >
   <header class="intro">
@@ -18,6 +18,7 @@ const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after
       <a href="/projects/">← Project gallery</a>
       <h1>Painting estimates for the Central Valley and Bay Area</h1>
       <p>AAC Painters serves Patterson and the wider region. Send your city, the surfaces you want finished and your preferred dates so we can confirm availability for your address.</p>
+      <p>Use the form for written details. To share photos, <a href={`sms:${brand.phoneE164}`}>text them to {brand.phoneDisplay}</a> with your name and project city.</p>
       <div class="actions">
         <a href="#quote-builder" class="btn btn-white">Request a free estimate</a>
         <a href={brand.phoneHref}>Call {brand.phoneDisplay}</a>
@@ -30,6 +31,8 @@ const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after
       <h2>House painting in Modesto</h2>
       <p>For an exterior repaint, take a wide photo of each side of the house and a close-up of peeling trim or cracked stucco. Include the number of stories and flag narrow side yards or patio covers that limit access.</p>
       <p>Ask for the body, trim, fascia and doors as separate items. That makes it easier to compare a full repaint with a smaller refresh.</p>
+      <p><strong>Sample request</strong></p>
+      <blockquote>“I’m in Modesto and need an estimate for a two-story stucco home. The trim above the garage is peeling. Could you price the trim separately and let me know if you have an opening next month?”</blockquote>
       <a href="/services/residential-painting/">Explore residential painting</a>
     </section>
 
@@ -72,7 +75,7 @@ const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after
   .intro {
     background: var(--bg-dark-deep);
     color: var(--text-light);
-    padding: clamp(3rem, 7vw, 6rem) 1.5rem;
+    padding: clamp(3rem, 7vw, 6rem) 0;
   }
   .intro h1 {
     max-width: 20ch;
@@ -101,13 +104,19 @@ const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after
   }
   .guide {
     max-width: 62rem;
-    padding: 1rem 1.5rem 3rem;
+    padding: 1rem 0 3rem;
     color: var(--text-dark);
     background: var(--bg-white);
   }
   .guide section {
     padding: 2.5rem 0;
     border-bottom: 1px solid #d5dce1;
+  }
+  .guide blockquote {
+    margin: 0 0 1.5rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--text-dark);
+    max-width: 62ch;
   }
   .guide h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
   .guide figure { margin: 0; }
