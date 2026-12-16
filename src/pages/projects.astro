@@ -76,6 +76,11 @@ const heroImageUrl = await optimizedImageUrl('/images/projects/mcauley-building-
           <BeforeAfterCard item={pair} priority={idx === 0} layout="split-row" showServiceLink />
         ))}
       </div>
+      <p class="estimate-guide">
+        Planning a similar project?
+        <a href="/painting-estimates/">See what to include in your painting estimate request</a>
+        for the Central Valley and Bay Area.
+      </p>
     </div>
   </section>
 
@@ -153,6 +158,16 @@ const heroImageUrl = await optimizedImageUrl('/images/projects/mcauley-building-
     font-size: clamp(2rem, 3.5vw, 2.9rem);
     color: var(--text-dark);
     margin-bottom: 3rem;
+  }
+
+  .estimate-guide {
+    margin-top: 2rem;
+    color: var(--text-dark);
+  }
+
+  .estimate-guide a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .split-list {
