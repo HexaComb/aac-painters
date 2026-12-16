@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteBuilderForm from '../components/QuoteBuilderForm.astro';
+import { brand } from '../data/siteData';
+import { optimizedImageUrl } from '../utils/optimizedImages';
+
+const storefront = await optimizedImageUrl('/images/projects/mcauley-building-after.png');
+const fence = await optimizedImageUrl('/images/projects/wood-fence-stained-after.png');
+---
+
+<BaseLayout
+  title="Painting Estimates in Modesto & the Central Valley | AAC Painters"
+  description="Planning a repaint in Modesto, Atwater or Antioch, or fence staining in Vacaville? See which photos, measurements and access details help AAC prepare an estimate."
+  canonicalPath="/painting-estimates/"
+>
+  <header class="intro">
+    <div class="container">
+      <a href="/projects/">← Project gallery</a>
+      <h1>Painting estimates for the Central Valley and Bay Area</h1>
+      <p>AAC Painters serves Patterson and the wider region. Send your city, the surfaces you want finished and your preferred dates so we can confirm availability for your address.</p>
+      <div class="actions">
+        <a href="#quote-builder" class="btn btn-white">Request a free estimate</a>
+        <a href={brand.phoneHref}>Call {brand.phoneDisplay}</a>
+      </div>
+    </div>
+  </header>
+
+  <article class="container guide">
+    <section>
+      <h2>House painting in Modesto</h2>
+      <p>For an exterior repaint, take a wide photo of each side of the house and a close-up of peeling trim or cracked stucco. Include the number of stories and flag narrow side yards or patio covers that limit access.</p>
+      <p>Ask for the body, trim, fascia and doors as separate items. That makes it easier to compare a full repaint with a smaller refresh.</p>
+      <a href="/services/residential-painting/">Explore residential painting</a>
+    </section>
+
+    <section>
+      <h2>Interior painting in Atwater</h2>
+      <p>List each room with its approximate size and ceiling height. Note which walls need patching and whether you want ceilings, baseboards and both sides of doors included.</p>
+      <p>For a move-in, share the key handoff and flooring dates. For an occupied home, tell us which rooms need to stay usable overnight.</p>
+    </section>
+
+    <section class="example">
+      <div>
+        <h2>Commercial painting in Antioch</h2>
+        <p>For an occupied storefront, mark entrances, signs and customer paths on a photo. Include business hours, delivery windows and any approved colors so we can discuss work in stages.</p>
+        <p>See how AAC handled stucco, trim and parapet caps on a <a href="/projects/taco-bell-exterior-repaint/">restaurant exterior repaint</a>.</p>
+        <a href="/services/commercial-painting/">Explore commercial painting</a>
+      </div>
+      <figure>
+        <img src={storefront} alt="Repainted corner storefront exterior" width="600" height="450" loading="lazy" />
+        <figcaption>AAC project · Merced, California</figcaption>
+      </figure>
+    </section>
+
+    <section class="example">
+      <div>
+        <h2>Fence staining in Vacaville</h2>
+        <p>Measure the length and height of each run and count the gates. A 60-foot fence that stands 6 feet tall has about 360 square feet per side. Staining both faces doubles that to 720 square feet before adjustments for gaps or overlapping boards.</p>
+        <p>Tell us which sides you can access and when the wood was last stained. A close-up of the old finish helps us discuss preparation.</p>
+        <a href="#quote-builder">Request a staining estimate</a>
+      </div>
+      <figure>
+        <img src={fence} alt="Wood privacy fence after staining" width="450" height="600" loading="lazy" />
+        <figcaption>AAC project · Central Valley</figcaption>
+      </figure>
+    </section>
+  </article>
+  <QuoteBuilderForm />
+</BaseLayout>
+
+<style>
+  .intro {
+    background: var(--bg-dark-deep);
+    color: var(--text-light);
+    padding: clamp(3rem, 7vw, 6rem) 1.5rem;
+  }
+  .intro h1 {
+    max-width: 20ch;
+    margin: 1.5rem 0;
+    color: inherit;
+    font-size: clamp(2.1rem, 5vw, 4.2rem);
+    line-height: 1.08;
+  }
+  .intro p, .guide p {
+    max-width: 68ch;
+    line-height: 1.7;
+    margin: 1rem 0;
+    color: inherit;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .intro a:not(.btn), .guide a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .guide {
+    max-width: 62rem;
+    padding: 1rem 1.5rem 3rem;
+    color: var(--text-dark);
+    background: var(--bg-white);
+  }
+  .guide section {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #d5dce1;
+  }
+  .guide h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+  .guide figure { margin: 0; }
+  .guide img { width: 100%; height: auto; border-radius: 0.5rem; }
+  .guide figcaption { font-size: 0.875rem; margin-top: 0.5rem; }
+  .example { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 48rem) {
+    .example { grid-template-columns: 2fr 1fr; }
+  }
+</style>
