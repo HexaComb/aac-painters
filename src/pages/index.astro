@@ -6,7 +6,6 @@ import PattersonServiceFocus from '../components/PattersonServiceFocus.astro';
 import FieldReelsSection from '../components/FieldReelsSection.astro';
 import QuoteBuilderForm from '../components/QuoteBuilderForm.astro';
 import HeroEstimateForm from '../components/HeroEstimateForm.astro';
-import ChristmasLights from '../components/holiday/ChristmasLights.astro';
 import {
   BUSINESS_INFO,
   brand,
@@ -14,7 +13,6 @@ import {
   faqItems
 } from '../data/siteData';
 import { optimizedImageUrl, optimizedBeforeAfterPair } from '../utils/optimizedImages';
-import HolidaySnow from '../components/holiday/HolidaySnow.astro';
 
 const gallery = await Promise.all(beforeAfterGallery.map(optimizedBeforeAfterPair));
 
@@ -25,11 +23,7 @@ const heroSloganLines = [
   ['Preserving', 'the', 'past,'],
   ['inspiring', 'the', 'future.']
 ];
-// Christmas: slogan words alternate red and green, offset per line.
-const heroPaintColors = [
-  ['red', 'green', 'red'],
-  ['green', 'red', 'green']
-];
+const heroPaintColors = ['red', 'blue', 'yellow'];
 
 function showcase(id: string, label: string, kicker: string, video?: string) {
   const pair = gallery.find((item) => item.id === id);
@@ -127,7 +121,6 @@ const faqSchema = {
         <track kind="captions" src="/videos/before-after-video.vtt" srclang="en" label="English" />
       </video>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <HolidaySnow />
     </div>
 
     <!-- Inline SVG Mask & Contractor Paintbrush Definitions (Modern Web Guidance: complex-shapes) -->
@@ -208,7 +201,7 @@ const faqSchema = {
             <span class="hero-title-line">
               {words.map((word, wordIndex) => (
                 <>
-                  <span class={`paint-word paint-word--${heroPaintColors[lineIndex][wordIndex]}`} style={`--stroke-idx: ${lineIndex * 3 + wordIndex};`}>
+                  <span class={`paint-word paint-word--${heroPaintColors[wordIndex]}`} style={`--stroke-idx: ${lineIndex * 3 + wordIndex};`}>
                     <span class="paint-stroke-underlay" aria-hidden="true"></span>
                     <span class="paint-splatters" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span class="paint-word-reveal">
@@ -264,7 +257,6 @@ const faqSchema = {
     <div class="spectrum-bar" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
     </div>
-    <ChristmasLights class="hero-xmas-lights" count={32} />
   </section>
 
   <!-- 2a. "WHAT CAN WE HELP WITH?" PHOTO CARDS: each preselects the hero estimate form -->
@@ -708,7 +700,7 @@ const faqSchema = {
     <div class="container callback-inner">
       <div class="callback-copy">
         <h2 id="callback-heading" class="callback-title">Ready to transform <span>your space?</span></h2>
-        <p class="callback-lead">Book your walkthrough now and get on the calendar for the new year.</p>
+        <p class="callback-lead">Book your walkthrough now and get on the calendar.</p>
       </div>
       <form class="callback-form" data-callback-form novalidate>
         <div class="callback-field">
@@ -947,13 +939,6 @@ const faqSchema = {
     --word-ink: #f41e42;
     --word-deep: #9c0d24;
     --word-swath-end: var(--aac-green);  /* #9DBE39 Logo Green */
-  }
-
-  .paint-word--green {
-    --word-paint: #1f9a45;
-    --word-ink: #3ccf63;
-    --word-deep: #0b5a25;
-    --word-swath-end: #1f9a45;
   }
 
   .paint-word--blue {
