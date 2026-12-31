@@ -2,7 +2,7 @@ type AnalyticsEvent =
   | { name: 'first_landing'; parameters: { landing_page: string } }
   | { name: 'scroll_depth'; parameters: { percent_scrolled: number } }
   | {
-      name: 'navigation_click' | 'cta_click';
+      name: 'navigation_click' | 'cta_click' | 'phone_click' | 'sms_click';
       parameters: { link_name: string; link_url: string; link_location: string };
     }
   | { name: 'generate_lead'; parameters: { form_id: string; form_name: string } };
@@ -73,6 +73,25 @@ export function initializeAnalytics(): void {
       || element.matches('.btn, .header-estimate-pill, .arrow-link');
     if (!cta && (!url || url.origin !== location.origin)) return;
 
+    const section = element.closest('section');
+    const placement = element.closest('header') ? 'header'
+      : element.closest('footer') ? 'footer'
+      : section?.id || section?.getAttribute('aria-labelledby') || 'content';
+
+    // Count contact taps separately from confirmed quotes. Never send the number or SMS body.
+    if (url?.protocol === 'tel:' || url?.protocol === 'sms:') {
+      const isPhone = url.protocol === 'tel:';
+      trackEvent({
+        name: isPhone ? 'phone_click' : 'sms_click',
+        parameters: {
+          link_name: isPhone ? 'Call' : 'Text',
+          link_url: url.protocol,
+          link_location: placement,
+        },
+      });
+      return;
+    }
+
     const label = element.cloneNode(true);
     if (!(label instanceof Element)) return;
     label.querySelectorAll('[aria-hidden="true"], svg').forEach((child) => child.remove());
@@ -80,10 +99,6 @@ export function initializeAnalytics(): void {
       .replace(/\s+/g, ' ').trim().slice(0, 100);
     if (!name) return;
 
-    const section = element.closest('section');
-    const placement = element.closest('header') ? 'header'
-      : element.closest('footer') ? 'footer'
-      : section?.id || section?.getAttribute('aria-labelledby') || 'content';
     trackEvent({
       name: cta ? 'cta_click' : 'navigation_click',
       parameters: {
