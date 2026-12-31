@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResidentialProject from '../../components/ResidentialProject.astro';
 import BeforeAfterCard from '../../components/BeforeAfterCard.astro';
 import QuoteBuilderForm from '../../components/QuoteBuilderForm.astro';
 import ServiceOverview from '../../components/ServiceOverview.astro';
@@ -83,6 +84,8 @@ const heroImageUrl = await optimizedImageUrl('/images/projects/wood-fence-staine
     considerations={["Rooms, exterior surfaces or woodwork included in the project", "Existing paint, peeling, repairs or staining concerns", "Color preferences, access requirements and intended timing"]}
     related={[{ href: "/services/commercial-painting/", label: "Commercial painting" }]}
   />
+
+  <ResidentialProject />
 
   <!-- Featured Residential Before & After Split Rows -->
   <section class="res-ba-section">

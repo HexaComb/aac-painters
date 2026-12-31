@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ResidentialProject from '../components/ResidentialProject.astro';
 import StoryChapters from '../components/StoryChapters.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
 import PattersonServiceFocus from '../components/PattersonServiceFocus.astro';
@@ -64,7 +65,7 @@ const floorShowcases = [
 const serviceCards = await Promise.all([
   { name: 'Epoxy', desc: 'Garages, auto shops and warehouses.', image: '/images/projects/warehouse-flake-epoxy-after.png', service: 'Epoxy' },
   { name: 'Commercial', desc: 'Storefronts, franchises and facades.', image: '/images/projects/mcdonalds-696-awning-after.png', service: 'Commercial Painting & Stucco Restoration' },
-  { name: 'Building Exteriors', desc: 'Stucco walls, trim and full repaints.', image: '/images/projects/mcauley-building-after.png', service: 'Interior & Exterior Residential Painting' }
+  { name: 'Residential', desc: 'Home interiors, exteriors and trim.', image: '/images/projects/home-exterior-front.webp', service: 'Interior & Exterior Residential Painting' }
 ].map(async (card) => ({ ...card, image: await optimizedImageUrl(card.image, 640) })));
 
 // Epoxy process, joined by arrows (no step numbers).
@@ -300,6 +301,8 @@ const faqSchema = {
       </ul>
     </div>
   </section>
+
+  <ResidentialProject />
 
   <!-- 3. TWO HIGH-IMPACT SIDE-BY-SIDE BEFORE & AFTER ROWS (Exact Mockup Layout + Inline Project Switcher) -->
   <section class="ba-showcase-section" id="our-work" aria-label="Before and After Project Transformations">

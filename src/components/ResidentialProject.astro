@@ -1,0 +1,33 @@
+<section id="residential-exterior" aria-labelledby="residential-title">
+  <div class="container">
+    <p class="label">Residential painting</p>
+    <h2 id="residential-title">Two-tone stucco and crisp white trim</h2>
+    <div class="photos">
+      <img src="/images/projects/home-exterior-front.webp" alt="Front of a two-story home with two-tone stucco, dark shutters and white trim" width="1536" height="1152" loading="lazy" decoding="async" />
+      <img src="/images/projects/home-exterior-side.webp" alt="Side view of the painted stucco and white window trim beside the porch" width="1536" height="1152" loading="lazy" decoding="async" />
+      <img src="/images/projects/home-exterior-garage.webp" alt="Painted porch railing and garage viewed from the driveway" width="1536" height="1152" loading="lazy" decoding="async" />
+    </div>
+    <figure>
+      <blockquote>“Alex from the start was very communicative and kept to his commitments. He and his team did a thorough and excellent job painting the exterior of my home. I am very impressed by his work ethic and skill.”</blockquote>
+      <figcaption><strong>Terena T</strong> · <a href="https://www.google.com/maps?cid=2604929101649362691&amp;hl=en&amp;gl=US">5-star Google review</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  section { padding: clamp(3rem, 6vw, 5rem) 1.5rem; background: var(--bg-white); color: var(--text-dark); }
+  .label { margin: 0; color: var(--aac-blue-deep); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+  h2 { margin: .6rem 0 1.5rem; font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; }
+  .photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 1fr); aspect-ratio: 2; gap: clamp(.5rem, 1vw, 1rem); }
+  img { display: block; width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover; border-radius: 6px; }
+  img:first-child { grid-row: span 2; }
+  figure { max-width: 48rem; margin: 2rem auto 0; text-align: center; }
+  blockquote { margin: 0; font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.5; }
+  figcaption { margin-top: 1rem; }
+  a { color: var(--aac-blue-deep); text-underline-offset: .2em; }
+  @media (max-width: 640px) {
+    .photos { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto auto; aspect-ratio: auto; }
+    img { height: auto; }
+    img:first-child { grid-area: 1 / 1 / 2 / 3; }
+  }
+</style>
